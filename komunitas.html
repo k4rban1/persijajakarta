@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Muhamad Rizki Karbani">
+<meta name="keywords" content="Persija Jakarta, Macan Kemayoran, Jakmania">
+<meta name="description" content="Website informasi Persija Jakarta">
+<title>Komunitas - Persija Jakarta</title>
+<link rel="shortcut icon" href="images/logo_persija.webp">
+<link rel="stylesheet" type="text/css" href="css/style.css">
+<script src="js/script.js"></script>
+</head>
+<body>
+<div class="wrapper">
+<div class="header">
+<img src="images/logo_persija.webp" width="60" height="75" alt="Logo Persija"><br>
+<h1>JAKMANIA &amp; SIMULASI</h1>
+</div>
+<div class="navbar">
+<a href="index.html">Beranda</a> |
+<a href="profil.html">Profil</a> |
+<a href="squad.html">Squad</a> |
+<a href="galeri.html">Galeri</a> |
+<a href="komunitas.html">Komunitas</a>
+</div>
+<div class="kiri">
+<h2>Form Registrasi &amp; Tiket</h2>
+<form name="daftar" action="mailto:info@persija-fans.id" method="post" onreset="return konfirmasi()">
+<p>Nama: <input type="text" name="nama" size="30"></p>
+<p>Password: <input type="password" name="pass" size="15"></p>
+<p>Jenis Kelamin: <input type="radio" name="jk" value="L"> Laki-laki <input type="radio" name="jk" value="P"> Perempuan</p>
+<p>Atribut: <input type="checkbox" name="a1"> Syal <input type="checkbox" name="a2"> Jersey <input type="checkbox" name="a3"> Bendera</p>
+<p>Tribun:
+<select id="kategori" name="kategori">
+<option value="85000">Ekonomi (85.000)</option>
+<option value="150000">Kategori 1 (150.000)</option>
+<option value="250000">VIP (250.000)</option>
+</select></p>
+<p>Jumlah tiket: <input type="text" id="jumlah" size="5" value="1"></p>
+<p>Pesan:<br><textarea name="pesan" rows="3" cols="40"></textarea></p>
+<input type="button" class="tombol" value="Hitung Tiket" onclick="hitungTiket()">
+<input type="submit" class="tombol" value="Kirim">
+<input type="reset" value="Reset">
+</form>
+<div class="kotak" id="hasil">Hasil perhitungan muncul di sini.</div>
+</div>
+<div class="kanan">
+<h3>Kalkulator Poin</h3>
+<p>Menang: <input type="text" id="menang" size="5" value="10"></p>
+<p>Seri: <input type="text" id="seri" size="5" value="4"></p>
+<button class="tombol" onclick="hitungPoin()">Hitung</button>
+<div class="kotak" id="hasil-poin">-</div>
+<button class="tombol" onclick="tampilAngka()">Tes Looping</button>
+</div>
+<div class="footer">&copy; 2026 Portal Persija Jakarta &trade;</div>
+</div>
+</body>
+</html>

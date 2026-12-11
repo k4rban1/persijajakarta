@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Muhamad Rizki Karbani">
+<meta name="keywords" content="Persija Jakarta, Macan Kemayoran, Jakmania">
+<meta name="description" content="Website informasi Persija Jakarta">
+<title>Skuad - Persija Jakarta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Oswald:700">
+<link rel="shortcut icon" href="images/logo_persija.webp">
+<link rel="stylesheet" type="text/css" href="css/style.css">
+<script src="js/script.js"></script>
+</head>
+<body onload="renderSkuad('SEMUA'); renderStaf();">
+<div class="wrapper">
+<div class="header">
+<img src="images/logo_persija.webp" width="60" height="75" alt="Logo Persija"><br>
+<h1>SQUAD &amp; OFFICIALS</h1>
+</div>
+<div class="navbar">
+<a href="index.html">Beranda</a> |
+<a href="profil.html">Profil</a> |
+<a href="squad.html">Squad</a> |
+<a href="galeri.html">Galeri</a> |
+<a href="komunitas.html">Komunitas</a>
+</div>
+<div class="isi">
+<div class="kotak">
+<b>Filter Posisi Pemain:</b><br>
+<button class="tombol" onclick="renderSkuad('SEMUA')">Semua (28)</button>
+<button class="tombol" onclick="renderSkuad('GOALKEEPER')">Goalkeepers (4)</button>
+<button class="tombol" onclick="renderSkuad('DEFENDER')">Defenders (10)</button>
+<button class="tombol" onclick="renderSkuad('MIDFIELDER')">Midfielders (10)</button>
+<button class="tombol" onclick="renderSkuad('FORWARD')">Forwards (4)</button>
+<p id="info-filter"></p>
+</div>
+<div id="wadah-skuad"></div>
+<hr color="#cc0000" size="3">
+<div class="header-posisi"><span class="judul"><i></i>COACH &amp; OFFICIALS</span><span class="jumlah">25 MEMBERS</span></div>
+<div id="wadah-staf"></div>
+<p><a href="#">Kembali ke atas</a></p>
+</div>
+<div class="footer">&copy; 2026 Portal Persija Jakarta &trade;</div>
+</div>
+</body>
+</html>

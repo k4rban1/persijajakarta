@@ -1,0 +1,225 @@
+/* =========================================================
+   STYLE PORTAL PERSIJA JAKARTA (versi modern)
+   Cuma ganti CSS, semua class/id di HTML & JS tetap sama.
+   ========================================================= */
+
+/* Font dari Google Fonts. Plus Jakarta Sans = font yang memang dibuat untuk kota Jakarta */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap");
+
+/* Variabel warna, biar gampang diganti di satu tempat */
+:root {
+  --merah: #c8102e;      /* merah Persija */
+  --merah-tua: #7a0a1b;  /* merah gelap untuk gradasi */
+  --oranye: #f47a20;     /* oranye Jakmania, aksen kecil saja */
+  --tinta: #1d1517;      /* warna teks & navbar */
+  --abu: #6b6466;        /* teks kecil */
+  --garis: #e6e1df;      /* garis tipis */
+  --latar: #f4f2f1;      /* latar halaman */
+  --judul: Oswald, "Arial Narrow", Impact, sans-serif;
+}
+
+/* ---------- Dasar ---------- */
+* { box-sizing: border-box; }               /* padding tidak menambah lebar elemen */
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  background-color: var(--latar);
+  color: var(--tinta);
+  line-height: 1.7;
+}
+a { color: var(--merah); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--oranye); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--oranye); outline-offset: 2px;   /* tanda fokus saat pakai keyboard */
+}
+h2 {
+  font-family: var(--judul); font-size: 34px; font-weight: 700; letter-spacing: .5px;
+  color: var(--tinta); border-left: 6px solid var(--merah); padding-left: 14px;
+  margin: 48px 0 16px; line-height: 1.2;
+}
+h3 { font-family: var(--judul); font-weight: 500; font-size: 22px; color: var(--merah); margin: 28px 0 8px; }
+hr { border: 0; height: 2px; background-color: var(--garis); margin: 48px 0 0; } /* menimpa atribut color & size */
+
+/* ---------- Tabel ---------- */
+table {
+  width: 100%; border: 0;                     /* menimpa atribut border="1" */
+  border-collapse: separate; border-spacing: 0;
+  border-radius: 12px; overflow: hidden; margin: 20px 0;
+  box-shadow: 0 0 0 1px var(--garis);
+}
+th { background-color: var(--tinta); color: white; padding: 12px; text-align: left; font-weight: 600; }
+td { border: 0; border-top: 1px solid var(--garis); padding: 12px; text-align: left; }
+tr:nth-child(even) td { background-color: #faf7f7; }   /* baris belang biar mudah dibaca */
+
+/* ---------- Layout utama pakai CSS Grid ---------- */
+.wrapper {
+  max-width: 1100px; margin: 0 auto; background-color: white; min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;  /* kolom isi + kolom samping */
+  align-content: start;
+}
+.wrapper > * { grid-column: 1 / -1; }          /* default: semua bagian selebar penuh */
+.kiri { grid-column: 1; float: none; width: auto; padding: 8px 40px 40px; }
+.kanan {
+  grid-column: 2; float: none; width: auto; padding: 8px 28px 40px;
+  background-color: #fbf4f4; border-left: 1px solid var(--garis);
+}
+
+/* ---------- Header: bagian paling menonjol ---------- */
+.header {
+  color: white; text-align: center; padding: 40px 20px 32px;
+  /* garis diagonal tipis seperti tribun stadion, di atas gradasi merah */
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 14px),
+    linear-gradient(120deg, var(--merah-tua), var(--merah));
+}
+.header img { width: 52px; height: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
+.header h1 { font-family: var(--judul); font-size: 48px; letter-spacing: 1px; margin: 8px 0 0; line-height: 1.1; }
+.header p { margin: 6px 0 0; opacity: .85; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky; top: 0; z-index: 10;      /* navbar menempel di atas saat scroll */
+  background-color: var(--tinta);
+  display: flex; justify-content: center; flex-wrap: wrap;
+  padding: 0; font-size: 0;                   /* font-size 0 menyembunyikan tanda "|" */
+}
+.navbar a {
+  font-size: 15px; color: white; text-decoration: none; font-weight: 600;
+  padding: 14px 20px;
+}
+.navbar a:hover { color: white; box-shadow: inset 0 -3px 0 var(--oranye); } /* garis bawah oranye */
+
+/* ---------- Isi & komponen umum ---------- */
+.isi { padding: 8px 40px 48px; clear: both; }
+.isi p { max-width: 75ch; }                     /* panjang baris enak dibaca */
+.kotak {
+  background-color: #fbf4f4; border: 0; border-left: 4px solid var(--merah);
+  border-radius: 10px; padding: 14px 18px; margin: 20px 0;
+}
+.tombol, input[type="reset"] {
+  font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  background-color: var(--merah); color: white; border: 0; border-radius: 999px;
+  padding: 9px 18px; margin: 4px 4px 4px 0; transition: background-color .2s;
+}
+.tombol:hover { background-color: var(--merah-tua); }
+input[type="reset"] { background-color: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1px var(--garis); }
+.merah { color: var(--merah); font-weight: bold; }
+.footer {
+  clear: both; background-color: var(--tinta); color: #bdb5b6;
+  text-align: center; padding: 24px; font-size: 13px;
+}
+
+/* Kolom input form */
+input[type="text"], input[type="password"], select, textarea {
+  font-family: inherit; font-size: 14px; border: 1px solid var(--garis);
+  border-radius: 8px; padding: 8px 10px; background-color: white; max-width: 100%;
+}
+input[type="text"]:focus, input[type="password"]:focus, select:focus, textarea:focus { border-color: var(--merah); }
+
+/* Gambar, video, peta */
+.foto-stadion { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 12px; margin: 12px 0; }
+img[usemap] { border: 0; border-radius: 12px; }   /* ukuran dibiarkan supaya koordinat image map tetap pas */
+video { display: block; width: 100%; max-width: 640px; border-radius: 12px; background-color: black; }
+iframe { border: 0; border-radius: 12px; }
+
+/* ---------- Beranda ---------- */
+.beranda {
+  text-align: center; padding: 64px 20px; color: white;
+  min-height: calc(100vh - 66px);              /* tinggi layar dikurangi footer */
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 14px),
+    linear-gradient(160deg, var(--merah-tua), var(--merah) 70%);
+}
+.beranda img { width: clamp(150px, 28vw, 230px); height: auto; filter: drop-shadow(0 12px 24px rgba(0,0,0,.4)); }
+.beranda h1 {
+  font-family: var(--judul); font-size: clamp(48px, 9vw, 96px);  /* ukuran ikut lebar layar */
+  color: white; letter-spacing: 2px; margin: 24px 0 4px; line-height: 1;
+}
+.beranda .tagline { font-size: 18px; font-weight: 600; color: rgba(255,255,255,.85); letter-spacing: 1px; margin: 0; }
+.beranda .menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.beranda .menu a {
+  background-color: white; color: var(--merah); text-decoration: none;
+  padding: 10px 22px; border-radius: 999px; font-weight: 800;
+}
+.beranda .menu a:hover { background-color: var(--oranye); color: white; }
+
+/* ---------- Skuad ---------- */
+.judul-skuad, .header-posisi {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--garis); padding: 8px 0; margin-top: 32px;
+}
+.header-posisi .judul { font-family: var(--judul); font-size: 30px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.header-posisi .judul i { display: inline-block; width: 6px; height: 26px; background-color: var(--merah); border-radius: 3px; margin-right: 12px; vertical-align: middle; }
+.header-posisi .jumlah { font-size: 13px; font-weight: 600; color: var(--abu); }
+
+/* auto-fill: jumlah kolom menyesuaikan lebar layar, minimal 200px per kartu */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; padding: 18px 0; }
+.kartu-pemain { border: 1px solid var(--garis); border-radius: 16px; background-color: white; overflow: hidden; }
+.kartu-pemain .foto { position: relative; aspect-ratio: 4 / 5; background: linear-gradient(180deg, #3a2a2d, var(--tinta)); }
+.kartu-pemain .foto img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.kartu-pemain .info { padding: 14px 14px 16px; }
+.kartu-pemain .baris { display: flex; align-items: center; gap: 10px; }
+.kartu-pemain .no { font-family: var(--judul); font-size: 42px; font-weight: 700; color: var(--merah); line-height: 1; }
+.kartu-pemain .blok { min-width: 0; line-height: 1.15; }
+.kartu-pemain .blok small { display: block; font-size: 12px; color: var(--abu); }
+.kartu-pemain .blok b { display: block; font-family: var(--judul); font-size: 19px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kartu-pemain .meta { font-size: 12px; color: var(--abu); margin: 12px 0; }
+.btn-profil {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  background-color: var(--tinta); color: white; border: 0; border-radius: 10px;
+  padding: 10px 14px; font-family: inherit; font-weight: 600; font-size: 12px; cursor: pointer;
+  transition: background-color .2s;
+}
+.btn-profil:hover { background-color: var(--merah); }
+.kartu-pemain.kosong .slot { height: 100%; display: flex; align-items: center; justify-content: center; background-color: #eeeeee; color: #999999; }
+.kartu-pemain.kosong .no { color: #bbbbbb; }
+.kartu-pemain .foto img.bendera { position: absolute; top: 10px; right: 10px; width: 28px; height: auto; border-radius: 3px; box-shadow: 0 0 0 1px white; }
+
+/* Staf & Ofisial */
+.kartu-staf .foto img.bendera { left: 10px; right: auto; }
+.kartu-staf .lencana {
+  position: absolute; top: 10px; right: 10px; background-color: white; border-radius: 999px;
+  padding: 3px 10px; font-size: 11px; font-weight: 800; color: var(--merah);
+}
+.kartu-staf .info { padding: 14px 14px 16px; }
+.kartu-staf .depan { display: block; font-size: 12px; color: var(--abu); }
+.kartu-staf .belakang { display: block; font-family: var(--judul); font-size: 22px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kartu-staf .jabatan { font-size: 12px; font-weight: 600; color: var(--merah); margin: 6px 0 14px; }
+.kartu-staf .btn-staf {
+  display: flex; justify-content: space-between; border: 1px solid var(--garis); background-color: #faf8f8;
+  border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 600; color: #444444;
+}
+.kartu-staf .btn-staf span { color: var(--merah); }
+
+/* ---------- Playlist audio ---------- */
+.lagu {
+  display: flex; align-items: center; gap: 14px;
+  border: 1px solid var(--garis); border-left: 5px solid var(--merah); border-radius: 12px;
+  padding: 10px 14px; margin: 10px 0; background-color: white;
+}
+.lagu .no-lagu { font-family: var(--judul); font-size: 28px; font-weight: 700; color: var(--merah); width: 28px; text-align: center; }
+.lagu .judul-lagu { flex: 0 0 220px; line-height: 1.3; }
+.lagu .judul-lagu small { color: var(--abu); }
+.lagu audio { flex: 1; min-width: 0; }
+
+/* ---------- Tampilan HP (layar kecil) ---------- */
+@media (max-width: 768px) {
+  .wrapper { grid-template-columns: 1fr; }     /* jadi satu kolom */
+  .kiri, .kanan { grid-column: 1; padding: 8px 20px 32px; }
+  .kanan { border-left: 0; border-top: 1px solid var(--garis); }
+  .isi { padding: 8px 20px 40px; }
+  .header h1 { font-size: 32px; }
+  h2 { font-size: 28px; }
+  .navbar { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; } /* menu bisa digeser */
+  .navbar a { padding: 12px 14px; white-space: nowrap; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .lagu { flex-wrap: wrap; }
+  .lagu audio { flex-basis: 100%; }
+}
+
+/* Hormati pengaturan "kurangi animasi" di perangkat pengguna */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
